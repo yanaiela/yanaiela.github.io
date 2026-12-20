@@ -24,7 +24,7 @@
   {
     "title": "MANCE: Manifold Aware Concept Erasure",
     "authors": "Matan Avitan, Yoav Goldberg, Yanai Elazar",
-    "venue": "arxiv",
+    "venue": "NeurIPS 2026",
     "year": 2026,
     "bibtex": "/bibtex/mance.bib",
     "links": {
@@ -33,9 +33,19 @@
     }
   },
   {
+    "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+    "authors": "Matan Avitan, Ido Nachum, Yanai Elazar, Yoav Goldberg",
+    "venue": "NeurIPS 2026",
+    "year": 2026,
+    "bibtex": "/bibtex/nope-position.bib",
+    "links": {
+      "paper": "https://neurips.cc/virtual/2026/poster/152488"
+    }
+  },
+  {
     "title": "Benchmarking Agentic Review Systems",
     "authors": "Dang Nguyen, Wanqing Hao, Yanai Elazar, Chenhao Tan",
-    "venue": "arxiv",
+    "venue": "AI-Native Academia Workshop @ NeurIPS 2026, oral",
     "year": 2026,
     "bibtex": "/bibtex/agentic-review-systems.bib",
     "links": {
@@ -82,11 +92,11 @@
   {
     "title": "Chain-of-Thought Is Not Explainability",
     "authors": "Fazl Barez, Tung-Yu Wu, Iv\u00e1n Arcuschin, Michael Lan, Vincent Wang, Noah Siegel, Nicolas Collignon, Clement Neo, Isabelle Lee, Alasdair Paren, Adel Bibi, Robert Trager, Damiano Fornasiere, John Yan, Yanai Elazar, Yoshua Bengio",
-    "venue": "arxiv",
-    "year": 2025,
+    "venue": "NeurIPS 2026, position track",
+    "year": 2026,
     "bibtex": "/bibtex/cot-interpretability.bib",
     "links": {
-      "paper": "https://www.alphaxiv.org/abs/2025.02"
+      "paper": "https://neurips.cc/virtual/2026/poster/140085"
     }
   },
   {
