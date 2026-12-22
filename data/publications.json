@@ -1,16 +1,5 @@
 [
   {
-    "title": "Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models",
-    "authors": "Yik Siu Chan, *Jing Huang, *Yanai Elazar, *Atticus Geiger",
-    "venue": "NeurIPS 2026",
-    "year": 2026,
-    "bibtex": "/bibtex/entity-comparison-phases.bib",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.16882",
-      "code": "https://github.com/yiksiu-chan/entity-comparison"
-    }
-  },
-  {
     "title": "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety",
     "authors": "Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman, Hassan Sajjad",
     "venue": "arxiv",
@@ -19,6 +8,17 @@
     "links": {
       "paper": "https://arxiv.org/abs/2611.08438",
       "webpage": "https://tsglab.github.io/mechinterp-safety/"
+    }
+  },
+  {
+    "title": "Pretraining Data Statistics Shape the Phases of Learning Entity Comparison in Language Models",
+    "authors": "Yik Siu Chan, *Jing Huang, *Yanai Elazar, *Atticus Geiger",
+    "venue": "NeurIPS 2026",
+    "year": 2026,
+    "bibtex": "/bibtex/entity-comparison-phases.bib",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.16882",
+      "code": "https://github.com/yiksiu-chan/entity-comparison"
     }
   },
   {
@@ -43,6 +43,16 @@
     }
   },
   {
+    "title": "Chain-of-Thought Is Not Explainability",
+    "authors": "Fazl Barez, Tung-Yu Wu, Iv\u00e1n Arcuschin, Michael Lan, Vincent Wang, Noah Siegel, Nicolas Collignon, Clement Neo, Isabelle Lee, Alasdair Paren, Adel Bibi, Robert Trager, Damiano Fornasiere, John Yan, Yanai Elazar, Yoshua Bengio",
+    "venue": "NeurIPS 2026, position track",
+    "year": 2026,
+    "bibtex": "/bibtex/cot-interpretability.bib",
+    "links": {
+      "paper": "https://neurips.cc/virtual/2026/poster/140085"
+    }
+  },
+  {
     "title": "Benchmarking Agentic Review Systems",
     "authors": "Dang Nguyen, Wanqing Hao, Yanai Elazar, Chenhao Tan",
     "venue": "AI-Native Academia Workshop @ NeurIPS 2026, oral",
@@ -64,20 +74,6 @@
     }
   },
   {
-    "title": "How Many Images Does It Take? Estimating Imitation Thresholds in Text-to-Image Models",
-    "authors": "Sahil Verma, Royi Rassin, Arnav Das, Gantavya Bhatt, Preethi Seshadri, Chirag Shah, Jeff Bilmes, Hannaneh Hajishirzi, Yanai Elazar",
-    "venue": "TMLR 2025",
-    "year": 2025,
-    "bibtex": "/bibtex/van-gogh.bib",
-    "paperType": "journal",
-    "links": {
-      "paper": "https://arxiv.org/abs/2410.15002",
-      "code": "https://github.com/vsahil/MIMETIC-2",
-      "webpage": "https://how-many-van-goghs-does-it-take.github.io/",
-      "blog": "https://allenai.org/blog/imitation-threshold"
-    }
-  },
-  {
     "title": "Rewriting History: A Recipe for Interventional Analyses to Study Data Effects on Model Behavior",
     "authors": "Rahul Nadkarni, Yanai Elazar, Hila Gonen, Noah A. Smith",
     "venue": "TACL 2026",
@@ -90,13 +86,29 @@
     }
   },
   {
-    "title": "Chain-of-Thought Is Not Explainability",
-    "authors": "Fazl Barez, Tung-Yu Wu, Iv\u00e1n Arcuschin, Michael Lan, Vincent Wang, Noah Siegel, Nicolas Collignon, Clement Neo, Isabelle Lee, Alasdair Paren, Adel Bibi, Robert Trager, Damiano Fornasiere, John Yan, Yanai Elazar, Yoshua Bengio",
-    "venue": "NeurIPS 2026, position track",
+    "title": "Quantifying and Mitigating Default Behaviors in Text-to-Image Models",
+    "authors": "Royi Rassin, Aviv Slobodkin, Shauli Ravfogel, Yanai Elazar, Yoav Goldberg",
+    "venue": "Findings of EMNLP 2026",
     "year": 2026,
-    "bibtex": "/bibtex/cot-interpretability.bib",
+    "bibtex": "/bibtex/grade.bib",
     "links": {
-      "paper": "https://neurips.cc/virtual/2026/poster/140085"
+      "paper": "https://arxiv.org/abs/2410.22592",
+      "code": "https://github.com/RoyiRa/GRADE-Quantifying-sample-diversity-in-text-to-image-models",
+      "webpage": "https://royira.github.io/GRADE/"
+    }
+  },
+  {
+    "title": "How Many Images Does It Take? Estimating Imitation Thresholds in Text-to-Image Models",
+    "authors": "Sahil Verma, Royi Rassin, Arnav Das, Gantavya Bhatt, Preethi Seshadri, Chirag Shah, Jeff Bilmes, Hannaneh Hajishirzi, Yanai Elazar",
+    "venue": "TMLR 2025",
+    "year": 2025,
+    "bibtex": "/bibtex/van-gogh.bib",
+    "paperType": "journal",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.15002",
+      "code": "https://github.com/vsahil/MIMETIC-2",
+      "webpage": "https://how-many-van-goghs-does-it-take.github.io/",
+      "blog": "https://allenai.org/blog/imitation-threshold"
     }
   },
   {
@@ -174,18 +186,6 @@
     "links": {
       "paper": "https://arxiv.org/abs/2402.13904",
       "code": "https://github.com/veronica320/Calibrating-LLMs-with-Consistency"
-    }
-  },
-  {
-    "title": "Quantifying and Mitigating Default Behaviors in Text-to-Image Models",
-    "authors": "Royi Rassin, Aviv Slobodkin, Shauli Ravfogel, Yanai Elazar, Yoav Goldberg",
-    "venue": "Findings of EMNLP 2026",
-    "year": 2026,
-    "bibtex": "/bibtex/grade.bib",
-    "links": {
-      "paper": "https://arxiv.org/abs/2410.22592",
-      "code": "https://github.com/RoyiRa/GRADE-Quantifying-sample-diversity-in-text-to-image-models",
-      "webpage": "https://royira.github.io/GRADE/"
     }
   },
   {
