@@ -10,6 +10,7 @@ yanaiela.github.io/
 ├── publications.html       # Publications page
 ├── talks.html             # Invited talks page
 ├── group.html             # Research group page
+├── data/                 # publications.json, the list of papers
 ├── bibtex/               # BibTeX citation files
 ├── papers/               # PDF files of papers
 ├── presentations/        # Presentation slides and posters
@@ -54,7 +55,7 @@ Before adding the paper to the website, gather the following:
   title={Your Paper Title},
   author={Author One and Author Two and Yanai Elazar and Author Four},
   booktitle={Conference/Journal Name},
-  year={2025}
+  year={2026}
 }
 ```
 
@@ -63,60 +64,66 @@ Before adding the paper to the website, gather the following:
 - Ensure "Yanai Elazar" appears in the author list
 - Use the full conference/journal name
 
-### 3. Add Paper to Publications Page
+### 3. Add the Paper to `data/publications.json`
 
-Edit `publications.html` and add your paper entry in the appropriate year section:
+The publications page is generated from `data/publications.json` by `js/publications.js`, so there is no HTML to edit. Add an object to the list:
 
-```html
-<p>
-  <h5><b>Your Paper Title</b></h5>
-  Author One, Author Two, <u><i>Yanai Elazar</i></u>, Author Four<br/>
-  Conference/Journal Name Year<br/>
-  <a href="https://arxiv.org/abs/paper-id"><span class="badge badge-pill badge-primary">paper</span></a>
-  <button type="button" class="badge badge-pill badge-warning btn my-1 mr-1 btn-sm js-cite-modal" data-filename="/bibtex/my-paper-title.bib">bibtex</button>
-  <a href="https://github.com/username/repo"><span class="badge badge-pill badge-success">code</span></a>
-  <a href="https://demo-url.com"><span class="badge badge-pill badge-demo">demo</span></a>
-  <a href="presentations/my-paper-slides.pdf"><span class="badge badge-pill badge-slides">slides</span></a>
-</p>
+```json
+{
+  "title": "Your Paper Title",
+  "authors": "Author One, Author Two, Yanai Elazar, Author Four",
+  "venue": "Conference/Journal Name 2026",
+  "year": 2026,
+  "bibtex": "/bibtex/my-paper-title.bib",
+  "paperType": "long",
+  "links": {
+    "paper": "https://arxiv.org/abs/paper-id",
+    "code": "https://github.com/username/repo",
+    "slides": "presentations/my-paper-slides.pdf"
+  }
+}
 ```
 
-### 4. Badge Types and Colors
+`title`, `authors`, `venue`, `year` and `bibtex` are required. Leave out any other field or link that the paper doesn't have. The file must stay valid JSON: separate entries with commas, and don't put a comma after the last field.
 
-Use these standard badge types for consistency:
+**Order:** The page groups papers by `year`, newest first, and creates the year headings itself. Within a year, papers appear in the same order as in the file.
 
-- `badge-primary` (blue): Paper links (arXiv, ACL Anthology, etc.)
-- `badge-warning` (yellow): BibTeX citations
-- `badge-success` (green): Code repositories
-- `badge-danger` (red): Datasets and resources
-- `badge-demo` (teal): Live demos and project pages
-- `badge-slides` (purple): Presentation slides and posters
-- `badge-project` (orange): Blog posts and project pages
-- `badge-dark` (dark): Paper type indicators (long, short)
-- `badge-secondary` (gray): Additional paper type indicators
+### 4. Links and Badges
 
-### 5. Author Name Formatting
+Each key under `links` becomes a badge:
 
-- **Yanai Elazar's name**: Always format as `<u><i>Yanai Elazar</i></u>` (underlined and italicized)
-- **Equal contribution**: Use asterisks (*) before author names: `*Author One, *Author Two`
-- **Corresponding author**: Use appropriate notation if needed
+| Key | Badge |
+| --- | --- |
+| `paper` | Paper page (arXiv, ACL Anthology, etc.) |
+| `code` | Code repository |
+| `resource` | Dataset or other resource |
+| `models` | Released models |
+| `featured` | Featured coverage |
+| `demo` | Live demo |
+| `webpage` | Paper webpage |
+| `blog` | Blog post |
+| `projectPage` | Project page |
+| `slides` | Slides or poster; set `slidesLabel` next to it (e.g., `"poster"`) to change the label |
+| `video` | Recorded talk |
 
-### 6. Special Formatting Examples
+The `bibtex` badge is added automatically from the `bibtex` field.
 
-**Award-winning paper:**
-```html
-Conference Name 2025 🏆 Best Paper Award<br/>
-```
+### 5. Author Names
 
-**arXiv preprint:**
-```html
-arxiv<br/>
-```
+- **Yanai Elazar**: Write the name in plain text. The page underlines and italicizes it.
+- **Equal contribution**: Put an asterisk before each name: `*Author One, *Author Two`
 
-**Long/Short paper indicators:**
-```html
-<span class="badge badge-pill badge-dark">long</span>
-<span class="badge badge-pill badge-secondary">short</span>
-```
+### 6. Optional Fields
+
+These go next to `title`, not under `links`:
+
+- `paperType`: `"long"`, `"short"`, `"journal"` or `"workshop"`. Use `paperTypeUrl` to make this badge a link.
+- `award`: Text shown after the venue, e.g., `"🏆 Best Paper Award"`
+- `note`: An extra line under the venue (may contain HTML)
+- `press`: Press coverage, as a list of `{"name": "...", "url": "..."}`
+- `extraDemos`: More demo badges, as a list of `{"label": "...", "url": "..."}`
+
+For a preprint, set `venue` to `"arxiv"`.
 
 ### 7. File Organization Tips
 
@@ -126,22 +133,11 @@ arxiv<br/>
 
 ### 8. Testing Your Changes
 
-1. Open `publications.html` in a web browser to verify formatting
-2. Check that all links work correctly
-3. Ensure the BibTeX modal displays properly
-4. Verify responsive design on mobile devices
-
-### 9. Year Organization
-
-Papers are organized by publication year in reverse chronological order (newest first). Add new papers to the appropriate year section, or create a new year section if needed:
-
-```html
-<h3>2025</h3>
-<!-- Papers for 2025 -->
-
-<h3>2024</h3>
-<!-- Papers for 2024 -->
-```
+1. Run `npm start` (see [Local Development](#local-development)) and open http://localhost:3000/publications.html. Opening the file directly doesn't work, because the browser can't load the JSON that way.
+2. Refresh the page after editing the JSON file; only HTML and CSS changes reload automatically
+3. Check that the paper appears under the right year and that its links work
+4. Click its bibtex badge and check that the citation appears
+5. Check the page at a mobile width
 
 ## Development Setup
 
@@ -153,22 +149,24 @@ git clone https://github.com/yanaiela/yanaiela.github.io.git
 cd yanaiela.github.io
 ```
 
-2. Install dependencies (optional, for advanced features):
+2. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Start local development server (optional):
+3. Start the local development server:
 ```bash
 npm start
 ```
 
-4. Or simply open `index.html` in your web browser for basic testing.
+This serves the site at http://localhost:3000 and reloads the page when an HTML or CSS file changes.
+
+`npm start` also replaces everything in `vendor/` with the versions set in `package.json`. To upgrade Bootstrap or jQuery, change the version there, run `npm install` and `npm start`, and commit the result. Don't edit files in `vendor/` by hand.
 
 ### Dependencies
 
 The website uses:
-- **Bootstrap 4**: CSS framework for responsive design
+- **Bootstrap 5**: CSS framework for responsive design
 - **jQuery**: JavaScript library for interactive features
 - **Font Awesome**: Icon fonts
 - **Academicons**: Academic-specific icons
